@@ -8,7 +8,7 @@ In this tutorial we are going to start with the meta-crate and then introduce a 
 
 # 1. Requirements
 
-For this tutorial we assume the user has basic Rust knowledge. If acquiring it is necessary, Rust Book provides an excellent introduction.
+For this tutorial we assume the user has basic Rust knowledge. If acquiring it is necessary, [Rust Book](https://doc.rust-lang.org/book/) provides an excellent introduction.
 We also assume that the user is familiar with a terminal and have `git`, `rust` and `cargo` installed.
 
 To verify that, open a terminal and check that the results are similar to:
@@ -100,12 +100,12 @@ In this tutorial we are going to use a synchronous file-system data provider whi
 
 ## Generating data
 
-First, we're going to use JSON CLDR as our source data. JSON CLDR is an export of CLDR data into JSON maintained by Unicode.
+First, we're going to use [JSON CLDR](https://github.com/unicode-cldr/cldr-json) as our source data. JSON CLDR is an export of [CLDR data](http://cldr.unicode.org/index/downloads) into JSON maintained by Unicode.
 
 For now, we'll need two subsets of that dataset - `core` and `dates`.
 
-* `core` provides fundamental information about each locale, out of which we will care about plural rules.
-* `dates` provides information about date formats for most modern locales.
+* [`core`](https://github.com/unicode-cldr/cldr-core) provides fundamental information about each locale, out of which we will care about plural rules.
+* [`dates`](https://github.com/unicode-cldr/cldr-dates-modern) provides information about date formats for most modern locales.
 
 ```
 cd ~/projects/icu
@@ -209,4 +209,4 @@ With the help of `DateTimeFormat`, `LanguageIdentifier` and `DataProvider` we fo
 
 The scope of internationalization domain is broad and there are many components with non-trivial interactions between them.
 
-As the feature set of `ICU4X` grows, more and more user interaface concepts will become available for internationalization, and more features for fine tuning how the operations are performed will become available.
+As the feature set of `ICU4X` grows, more and more user interface concepts will become available for internationalization, and more features for fine tuning how the operations are performed will become available.
