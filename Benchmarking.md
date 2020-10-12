@@ -15,33 +15,43 @@ At the moment we aim to measure four primary classes of benchmarks:
 
 ## Performance
 
-Performance is primarily measurement via a network of microbenchmarks located in each component
+Performance is primarily measured via a network of microbenchmarks located in each component
 in its `benches/` directory.
-Those benchmarks, running via the `criterion` statistical framework are intended to give a reasonable
+Those benchmarks, running via the `criterion` statistical framework, are intended to give a reasonable
 approximation of how the component should behave in the wild.
 
-The high-level overview intended to be often executed by anyone changing the module should be accessible
-as a result of calling `cargo bench` (or `cargo criterion`) in the component.
+### Overview Benchmarks
+
+Each component provides one or more tests with a `/overview` postfix which are executed by default when
+calling with `cargo bench` (or `cargo criterion`).
+Those benchmarks are intended to be run often in the change/test development cycle and give a good
+overview of how the changes affect performance of the module in the most common scenarios.
+
 This overview should be composed of no more than 5 tests (for a total of 1min per execution) and single iteration
 should aim to be around or slightly above 1 microseconds and below 1ms on an average laptop to give
 high p95 and a low standard deviation.
 
 An example of a high-level overview from `PluralRules` component would be:
-- `operands/overview` - overview of the `PluralOperands` creation cost
-- `parser/overview` - overview of the parser cost
-- `pluralrules/overview` - overview of the construction and common scenario usage of the main API
+- `plurals/operands/overview` - overview of the `PluralOperands` creation cost
+- `plurals/parser/overview` - overview of the parser cost
+- `plurals/pluralrules/overview` - overview of the construction and common scenario usage of the main API
+
+The naming convention is to start with the name of the crate (this helps when benchmarks are run from the top level across
+multiple crates), then name of the module and then the name of the test, in this case `/overview`.
+
+### Detailed Benchmarks
 
 If more detailed benchmarks drilling into various facets of the component are needed, they should be put
 behind `bench` flag and in the same benchmark naming scheme.
 
 For example:
-  - `parser/lexing`
-  - `operands/isize`
-  - `operands/usize`
-  - `operands/string`
-  - `operands/fixed_Decimal`
-  - `pluralrules/construct`
-  - `pluralrules/select`
+  - `plurals/parser/lexing`
+  - `plurals/operands/isize`
+  - `plurals/operands/usize`
+  - `plurals/operands/string`
+  - `plurals/operands/fixed_Decimal`
+  - `plurals/pluralrules/construct`
+  - `plurals/pluralrules/select`
 
 This allows a user to incorporate `cargo bench` into their change->test->change cycle, while allowing them
 to drill into a more detailed view of the performance impact if needed by calling `cargo bench operands --features bench`.
