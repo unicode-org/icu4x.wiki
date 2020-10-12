@@ -9,7 +9,7 @@ In this tutorial we are going to start with the meta-crate and then introduce a 
 # 1. Requirements
 
 For this tutorial we assume the user has basic Rust knowledge. If acquiring it is necessary, Rust Book provides an excellent introduction.
-We also assume that the user is familiar with terminal and have `git`, `rust` and `cargo` installed.
+We also assume that the user is familiar with a terminal and have `git`, `rust` and `cargo` installed.
 
 To verify that, open a terminal and check that the results are similar to:
 
@@ -20,22 +20,43 @@ user@host:~/projects/icu$ cargo --version
 cargo 1.47.0 (f3c7e066a 2020-08-28)
 ```
 
+In this tutorial we are going to use a directory relative to the user's home directory `~/projects/icu/`. The `~` in the path indicates the relative location of the user home directory.
+Please crate the directory structure necessary.
+
+# 2. Creating MyApp
+
+To initialize a binary application, navigate to the root directory of our project and initialize a new binary app called `myapp`:
+
+```
+cd ~/projects/icu
+cargo init --bin myapp
+```
+
+The result is a new directory `~/projects/icu/myapp` with a file `./src/main.rs` which is the main file for our application.
+
 # 2. Vendoring in ICU4X
 
-`ICU4X`'s main meta pacakge is called `icu`, so to start using it, all one has to do it edit their `Cargo.toml` and add:
+`ICU4X`'s main meta pacakge is called `icu`, so to start using it, all one has to do it edit their `~/projects/icu/myapp/Cargo.toml`, locate the `[dependencies]` section and add:
 
 ```toml
 [dependencies]
 icu = "0.1"
 ```
 
+After saving the changes, calling `cargo check` should vendor in `ICU4X` dependency.
+
 # 3. Accessing components
 
-`ICU4X` comes with variety of components allowing to manage various facets of software internationalization.
+`ICU4X` comes with a variety of components allowing to manage various facets of software internationalization.
 Most of those features depend on the selection of a `Language Identifier` which is a particular combination of language, script, region with optional variants. An examples of such locales are `en-US` (American English), `sr-Cyrl` (Serbian with Cyrylic script) or `es-AR` (Argentinian Spanish).
 
 `LanguageIdentifier` is a low level struct which is commonly used to represent user selection, available localization data and management between them.
-In `ICU4X` `LanguageIdentifier` is a part of the `locale` component. If the user needs just this one feature, they can use `icu_locale` crate as a dependency, but since here we already added dependency on `icu`, we can refer to it via `icu::locale`:
+
+In `ICU4X` `LanguageIdentifier` is a part of the `locale` component. If the user needs just this one feature, they can use `icu_locale` crate as a dependency, but since here we already added dependency on `icu`, we can refer to it via `icu::locale`.
+
+Let's update our application to use it.
+
+Open `~/projects/icu/myapp/src/main.rs` and edit it to:
 
 ```rust
 use icu::locale::LanguageIdentifier;
@@ -44,15 +65,25 @@ fn main() {
     let lang_id: LanguageIdentifier = "ES-AR".parse()
         .expect("Failed to parse language identifier.");
 
-    if lang_id.language() == "es" {
+    if lang_id.language == "es" {
         println!("¡Hola amigo!");
     }
 
     println!("You are using: {}", lang_id);
 }
 ```
-
 *Notice:* `ICU4X` canonicalized the language identifier's syntax which uses lowercase letter for the language portion.
+
+After saving it, call `cargo run` in `~/projects/icu/myapp` and it should display:
+
+```
+¡Hola amigo!
+You are using: es-AR
+```
+
+Congratulations! `ICU4X` has been used to semantically operate on a language identifier and the first string is now displayed only if the user is using a language identifier with Spanish `language` part!
+
+Next, let's add some more complex functionality.
 
 # 4. Data Management
 
@@ -111,12 +142,12 @@ After that step, it should be possible to navigate to `~/projects/icu/icu4x-data
 
 Now that we have the data generated, we can use an instance of an API that implements `DataProvider` pointing at the directory.
 
-First, we need to register our choice of the provider in `Cargo.toml`:
+First, we need to register our choice of the provider in `~/projects/icu/myapp/Cargo.toml`:
 
 ```
 [dependencies]
 icu = "0.1"
-icu_fs_data_provider = "0.1"
+icu-fs-data-provider = "0.1"
 ```
 
 and then we can use it in our code:
@@ -125,11 +156,57 @@ and then we can use it in our code:
 use icu_fs_data_provider::FsDataProvider;
 
 fn main() {
-    let provider = FsDataProvider::try_new("~/projects/icu/icu4x-data")
+    let _provider = FsDataProvider::try_new("~/projects/icu/icu4x-data")
         .expect("Failed to initialize Data Provider.");
 }
 ```
 
-# 5. Adding Non-Default Features
+While this app doesn't do anything on its own yet, we now have a loaded data provider, and can use it to format a date:
 
-# 6. Summary
+```rust
+use icu::locale::LanguageIdentifier;
+use icu::datetime::{MockDateTime, DateTimeFormat, options::style};
+use icu_fs_data_provider::FsDataProvider;
+
+fn main() {
+    let lid: LanguageIdentifier = "pl".parse()
+        .expect("Failed to parse Language Identifier");
+
+    let date: MockDateTime = "2020-10-14T13:21:00".parse()
+        .expect("Failed to parse a date time.");
+
+    let provider = FsDataProvider::try_new("/home/user/projects/icu/icu4x-data")
+        .expect("Failed to initialize Data Provider.");
+
+    let options = style::Bag {
+        time: Some(style::Time::Medium),
+        date: Some(style::Date::Long),
+        ..Default::default()
+    }.into();
+
+    let dtf = DateTimeFormat::try_new(lid, &provider, &options)
+        .expect("Failed to initialize Date Time Format");
+
+    let formatted_date = dtf.format(&date);
+
+    println!("📅: {}", formatted_date);
+}
+```
+
+If all went well, running the app with `cargo run` should display:
+
+```
+📅: 14 października 2020 13:21:00
+```
+
+Here's an internationalized date!
+
+# 5. Summary
+
+This concludes this introduction tutorial. 
+
+With the help of `DateTimeFormat`, `LanguageIdentifier` and `DataProvider` we formatted a date to polish, but that's just a start.
+
+The scope of internationalization domain is broad and there are many components with non-trivial interactions between them.
+
+As the feature set of `ICU4X` grows, more and more user interaface concepts will become available for internationalization, and more features for fine tuning how the operations are performed will become available.
