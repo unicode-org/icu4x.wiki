@@ -62,14 +62,14 @@ Open `~/projects/icu/myapp/src/main.rs` and edit it to:
 use icu::locale::LanguageIdentifier;
 
 fn main() {
-    let lang_id: LanguageIdentifier = "ES-AR".parse()
+    let lid: LanguageIdentifier = "ES-AR".parse()
         .expect("Failed to parse language identifier.");
 
-    if lang_id.language == "es" {
+    if lid.language == "es" {
         println!("¡Hola amigo!");
     }
 
-    println!("You are using: {}", lang_id);
+    println!("You are using: {}", lid);
 }
 ```
 *Notice:* `ICU4X` canonicalized the language identifier's syntax which uses lowercase letter for the language portion.
@@ -82,6 +82,29 @@ You are using: es-AR
 ```
 
 Congratulations! `ICU4X` has been used to semantically operate on a language identifier and the first string is now displayed only if the user is using a language identifier with Spanish `language` part!
+
+## Convenience macro
+
+The scenario of working with statically declared Language Identifiers and their subtags is common.
+It's a bit unergonomic to have to perform the parsing of them at runtime and handle a parser error in such case.
+
+For that purpose, ICU4X provides a macro one can use to parse it at compilation time:
+
+```rust
+use icu::locale::macros::langid;
+
+fn main() {
+    let lid = langid!("ES-AR");
+
+    if lid.language == "es" {
+        println!("¡Hola amigo!");
+    }
+
+    println!("You are using: {}", lid);
+}
+```
+
+In this case, the parsing is performed at compilation time, so we don't need to handle an error case. Try passing an malformed identifier, like "foo-bar" and try to call `cargo check`.
 
 Next, let's add some more complex functionality.
 
@@ -164,18 +187,17 @@ fn main() {
 While this app doesn't do anything on its own yet, we now have a loaded data provider, and can use it to format a date:
 
 ```rust
-use icu::locale::LanguageIdentifier;
+use icu::locale::macros::langid;
 use icu::datetime::{MockDateTime, DateTimeFormat, options::style};
 use icu_fs_data_provider::FsDataProvider;
 
 fn main() {
-    let lid: LanguageIdentifier = "pl".parse()
-        .expect("Failed to parse Language Identifier");
+    let lid = langid!("pl");
 
     let date: MockDateTime = "2020-10-14T13:21:00".parse()
         .expect("Failed to parse a date time.");
 
-    let provider = FsDataProvider::try_new("/home/user/projects/icu/icu4x-data")
+    let provider = FsDataProvider::try_new("/home/{USER}/projects/icu/icu4x-data")
         .expect("Failed to initialize Data Provider.");
 
     let options = style::Bag {
@@ -192,6 +214,7 @@ fn main() {
     println!("📅: {}", formatted_date);
 }
 ```
+*Notice:* Before proceeding, update your path to the ICU4X data directory.
 
 If all went well, running the app with `cargo run` should display:
 
