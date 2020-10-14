@@ -59,7 +59,7 @@ Let's update our application to use it.
 Open `~/projects/icu/myapp/src/main.rs` and edit it to:
 
 ```rust
-use icu::locale::LanguageIdentifier;
+use icu::locid::LanguageIdentifier;
 
 fn main() {
     let lid: LanguageIdentifier = "ES-AR".parse()
@@ -91,7 +91,7 @@ It's a bit unergonomic to have to perform the parsing of them at runtime and han
 For that purpose, ICU4X provides a macro one can use to parse it at compilation time:
 
 ```rust
-use icu::locale::macros::langid;
+use icu::locid::macros::langid;
 
 fn main() {
     let lid = langid!("ES-AR");
@@ -145,7 +145,7 @@ Once we have the data cloned, its time to generate the data. For that purpose, w
 ```
 cd ~/projects/icu
 git clone https://github.com/unicode-org/icu4x
-cd icu4x/components/fs-data-provider
+cd icu4x/components/provider_fs
 cargo run --features export-bin -- --cldr-core ~/projects/icu/cldr-data/cldr-core/ --cldr-dates ~/projects/icu/cldr-data/cldr-dates-modern --out ~/projects/icu/icu4x-data --all-keys
 ```
 
@@ -170,13 +170,13 @@ First, we need to register our choice of the provider in `~/projects/icu/myapp/C
 ```
 [dependencies]
 icu = "0.1"
-icu-fs-data-provider = "0.1"
+icu_provider_fs = "0.1"
 ```
 
 and then we can use it in our code:
 
 ```rust
-use icu_fs_data_provider::FsDataProvider;
+use icu_provider_fs::FsDataProvider;
 
 fn main() {
     let _provider = FsDataProvider::try_new("~/projects/icu/icu4x-data")
@@ -187,9 +187,9 @@ fn main() {
 While this app doesn't do anything on its own yet, we now have a loaded data provider, and can use it to format a date:
 
 ```rust
-use icu::locale::macros::langid;
+use icu::locid::macros::langid;
 use icu::datetime::{MockDateTime, DateTimeFormat, options::style};
-use icu_fs_data_provider::FsDataProvider;
+use icu_provider_fs::FsDataProvider;
 
 fn main() {
     let lid = langid!("pl");
