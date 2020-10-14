@@ -175,7 +175,7 @@ While this app doesn't do anything on its own yet, we now have a loaded data pro
 
 ```rust
 use icu::locid::macros::langid;
-use icu::datetime::{MockDateTime, DateTimeFormat, options::style};
+use icu::datetime::{DateTimeFormat, date::MockDateTime, options::style};
 use icu_provider_fs::FsDataProvider;
 
 fn main() {
