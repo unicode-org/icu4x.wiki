@@ -123,43 +123,30 @@ In this tutorial we are going to use a synchronous file-system data provider whi
 
 ## Generating data
 
-First, we're going to use [JSON CLDR](https://github.com/unicode-cldr/cldr-json) as our source data. JSON CLDR is an export of [CLDR data](http://cldr.unicode.org/index/downloads) into JSON maintained by Unicode.
+We're going to use [JSON CLDR](https://github.com/unicode-cldr/cldr-json) as our source data. JSON CLDR is an export of [CLDR data](http://cldr.unicode.org/index/downloads) into JSON maintained by Unicode.
 
-For now, we'll need two subsets of that dataset - `core` and `dates`.
-
-* [`core`](https://github.com/unicode-cldr/cldr-core) provides fundamental information about each locale, out of which we will care about plural rules.
-* [`dates`](https://github.com/unicode-cldr/cldr-dates-modern) provides information about date formats for most modern locales.
-
-```
-cd ~/projects/icu
-mkdir cldr-data
-cd cldr-data
-git clone https://github.com/unicode-cldr/cldr-core
-git clone https://github.com/unicode-cldr/cldr-dates-modern
-```
-
-*Notice:* For dates we used a subset called `dates-modern` which provides dates for all modern languages. If you want to use all languages, replace `cldr-dates-modern` with `cldr-dates-full`.
-
-Once we have the data cloned, its time to generate the data. For that purpose, we need to clone `ICU4X` since it provides the tool for doing so:
+The `provider_fs` component has a binary application which will fetch the CLDR data and generate ICU4X data out of it.
 
 ```
 cd ~/projects/icu
 git clone https://github.com/unicode-org/icu4x
 cd icu4x/components/provider_fs
-cargo run --features export-bin -- --cldr-core ~/projects/icu/cldr-data/cldr-core/ --cldr-dates ~/projects/icu/cldr-data/cldr-dates-modern --out ~/projects/icu/icu4x-data --all-keys
+cargo run --features export-bin -- --cldr-tag 37.0.0 --out ~/projects/icu/icu4x-data --all-keys
 ```
 
 The last command is a bit dense, so let's dissect it.
 * First, we call `cargo run` which runs a binary in the crate. In our case, `fs-data-provider` has only one binary, so cargo knows which one we mean.
 * Then, we add a feature called `export-bin` which is required for the binary to work
 * Then we use `--` to separate arguments to `cargo` from arguments to our app
-* Then we pass `--cldr-core` and `--cldr-dates` with paths to our cloned versions of the data
+* Then we pass `--cldr-tag` which informs the program which CLDR version to use
 * Then we pass `--out` directory which is where the generated ICU4X data will be stored
 * Finally, we set `--all-keys` which specify that we want to export all keys available
 
 After that step, it should be possible to navigate to `~/projects/icu/icu4x-data` and there should be a `manifest.json` file, and directories with data.
 
 *Notice:* In this tutorial we export data as compact `JSON` which provides decent performance and readable data files. There are other formats and options for formatting of the data available. Please consult `cargo run --features export-bin -- --help` for details.
+*Notice:* In particular, in production, the `bincode` format will yield better performance results.
+*Notice:* For offline or unconventional use, the user can also pass `--cldr-core` and `--cldr-dates` paths to local clones of the repositories instead of `--cldr-tag`.
 
 ## Using Data
 
