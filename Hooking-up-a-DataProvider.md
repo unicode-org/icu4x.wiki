@@ -8,7 +8,7 @@ The first step is to ensure that the provider has a structures to represent the 
 
 # Types of providers
 
-Any component that needs to use `DataProvider` should only depend on `icu-data-provider` crate and use the `DataProvider` trait. The specific implementations such as `icu-cldr-json-data-provider` and `icu-fs-data-provider` will be used by the downstream consumer of the component to provide the specific implementation of the provider later.
+Any component that needs to use `DataProvider` should only depend on `icu_provider` crate and use the `DataProvider` trait. The specific implementations such as `icu_provider_cldr` and `icu_provider_fs will be used by the downstream consumer of the component to provide the specific implementation of the provider later.
 
 # Hooking up DataProvider
 
