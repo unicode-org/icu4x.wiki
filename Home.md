@@ -1,7 +1,7 @@
 Welcome to `ICU4X` project!
 
 `ICU4X` provides components enabling wide range of software internationalization.
-It draws deeply from the experience of [`ICU4C`](https://github.com/unicode-org/icu/tree/master/icu4c), [`ICU4J`](https://github.com/unicode-org/icu/tree/master/icu4j) and [`ECMA402`](https://github.com/tc39/ecma402/) and relies on data from the [`CLDR`](http://cldr.unicode.org/) project.
+It draws deeply from the experience of [`ICU4C`](https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/), [`ICU4J`](https://unicode-org.github.io/icu-docs/apidoc/released/icu4j/) and [`ECMA402`](https://github.com/tc39/ecma402/) and relies on data from the [`CLDR`](http://cldr.unicode.org/) project.
 
 ## Introduction
 
