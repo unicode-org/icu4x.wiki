@@ -34,7 +34,7 @@ cargo init --bin myapp
 
 The result is a new directory `~/projects/icu/myapp` with a file `./src/main.rs` which is the main file for our application.
 
-# 2. Vendoring in ICU4X
+# 3. Vendoring in ICU4X
 
 `ICU4X`'s main meta pacakge is called `icu`, so to start using it, all one has to do it edit their `~/projects/icu/myapp/Cargo.toml`, locate the `[dependencies]` section and add:
 
@@ -45,7 +45,7 @@ icu = "0.1"
 
 After saving the changes, calling `cargo check` should vendor in `ICU4X` dependency.
 
-# 3. Accessing components
+# 4. Accessing components
 
 `ICU4X` comes with a variety of components allowing to manage various facets of software internationalization.
 Most of those features depend on the selection of a `Language Identifier` which is a particular combination of language, script, region with optional variants. An examples of such locales are `en-US` (American English), `sr-Cyrl` (Serbian with Cyrylic script) or `es-AR` (Argentinian Spanish).
@@ -108,7 +108,7 @@ In this case, the parsing is performed at compilation time, so we don't need to 
 
 Next, let's add some more complex functionality.
 
-# 4. Data Management
+# 5. Data Management
 
 While language identifier API is purely algorithmic, many internationalization APIs use data to perform operations. The most common data set used in Unicode Internationalization is called `CLDR` - `Common Locale Data Repository`.
 
@@ -211,7 +211,7 @@ If all went well, running the app with `cargo run` should display:
 
 Here's an internationalized date!
 
-# 5. Summary
+# 6. Summary
 
 This concludes this introduction tutorial. 
 
