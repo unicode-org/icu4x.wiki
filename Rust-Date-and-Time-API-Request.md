@@ -22,7 +22,7 @@ In particular, we believe that correct date and time management API must include
 It is our experience that such functionality is incredibly hard to retrofit into an existing API. Therefore it is our belief that such functionality must be planned very early in the API design.
 We do not see any crate in the current ecosystem that covers those two features.
 
-# Temporal
+## Temporal
 
 One example of an API that is being meticulously designed to handle the scope correctly is [EcmaScript Temporal Proposal](https://tc39.es/proposal-temporal/docs/index.html). We encourage everyone interested in the topic to read through the [Design Doc](https://github.com/tc39/proposal-temporal/blob/main/docs/calendar-draft.md) for it.
 
