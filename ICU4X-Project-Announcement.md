@@ -82,7 +82,46 @@ The exact scope may change, as the project matures and languages and ecosystems 
 
 ICU4X has just released its first unstable [version 0.1](https://github.com/unicode-org/icu4x/releases/tag/icu%400.1.0). This version brings the first iteration of [`Data Provider`](https://docs.rs/icu_provider/0.1.0/icu_provider/), and a small selection of components in their early stages such as [`Locale` and `Language Identifiers`](https://docs.rs/icu/0.1.0/icu/locid/index.html), [`Plural Rules`](https://docs.rs/icu/0.1.0/icu/plurals/index.html), [`Unicode Set`](https://docs.rs/icu/0.1.0/icu/uniset/index.html) and [`Date & Time`](https://docs.rs/icu/0.1.0/icu/datetime/index.html) formatting.
 
-You can learn how to use the project in the [Introduction Tutorial](https://github.com/unicode-org/icu4x/wiki/Introduction-to-ICU4X-for-Rust).
+To try ICU4X today, include it in `Cargo.toml`:
+
+```toml
+[dependencies]
+icu = "0.1"
+icu_provider_fs = "0.1"
+```
+
+and then:
+
+```rust
+use icu::locid::macros::langid;
+use icu::datetime::{DateTimeFormat, date::MockDateTime, options::style};
+use icu_provider_fs::FsDataProvider;
+
+fn main() {
+    let lid = langid!("pl");
+
+    let date: MockDateTime = "2020-10-14T13:21:00".parse()
+        .expect("Failed to parse a date time.");
+
+    let provider = FsDataProvider::try_new("/home/{USER}/projects/icu/icu4x-data")
+        .expect("Failed to initialize Data Provider.");
+
+    let options = style::Bag {
+        time: Some(style::Time::Medium),
+        date: Some(style::Date::Long),
+        ..Default::default()
+    }.into();
+
+    let dtf = DateTimeFormat::try_new(lid, &provider, &options)
+        .expect("Failed to initialize Date Time Format");
+
+    let formatted_date = dtf.format(&date);
+
+    println!("📅: {}", formatted_date);
+}
+```
+
+You can learn how to write such example app with the help of the [Introduction Tutorial](https://github.com/unicode-org/icu4x/wiki/Introduction-to-ICU4X-for-Rust).
 
 The [next release](https://github.com/unicode-org/icu4x/issues/239) will focus on strengthening the performance, memory and size characteristics and providing access to the APIs from other ecosystems via FFI.
 
