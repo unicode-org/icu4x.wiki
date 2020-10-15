@@ -2,19 +2,20 @@
 
 At the moment, `DataProvider` is only synchronous, but the model of plugging it in is intended to extend to asynchronous `DataProviders` later.
 
-# Data
+## Data
 
 The first step is to ensure that the provider has a structures to represent the data which will be collected. The structures live in the [`./structs`](https://github.com/unicode-org/icu4x/tree/master/components/data-provider/src/structs) directory and should represent the data efficiently (rather than 1-1 match to CLDR data model).
 
-# Types of providers
+## Types of providers
 
-Any component that needs to use `DataProvider` should only depend on `icu_provider` crate and use the `DataProvider` trait. The specific implementations such as `icu_provider_cldr` and `icu_provider_fs will be used by the downstream consumer of the component to provide the specific implementation of the provider later.
+Any component that needs to use `DataProvider` should only depend on `icu_provider` crate and use the `DataProvider` trait. The specific implementations such as `icu_provider_cldr` and `icu_provider_fs` will be used by the downstream consumer of the component to provide the specific implementation of the provider later.
 
-# Hooking up DataProvider
+## Hooking up DataProvider
 
 Each component should use `DataProvider` only to construct the instance of each main struct that requires data. It means that all heavy data pulling should happen in the constructor, which, in result, must be fallible. Currently, since `DataProvider` is synchronous, the constructor may be synchronous as well, but in the future we expect to have both synchronous and asynchronous data providers and constructors.
 
 ## Example
+
 ```rust
 pub struct MyComponent {
     langid: LanguageIdentifier,
