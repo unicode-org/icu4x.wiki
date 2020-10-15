@@ -211,6 +211,8 @@ If all went well, running the app with `cargo run` should display:
 
 Here's an internationalized date!
 
+*Notice:* Default `cargo run` builds and runs a `debug` mode of the binary. If you want to evaluate performance, memory or size of this example, use `cargo run --release`. Our example is also using `json` resource format. Generate the data in `bincode` for better performance.
+
 # 6. Summary
 
 This concludes this introduction tutorial. 
