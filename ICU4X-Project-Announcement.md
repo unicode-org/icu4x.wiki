@@ -28,9 +28,9 @@ ICU4X is highly modular allowing users to easily select and chunk pieces of the 
 
 ### Flexible Data Management
 
-Data management is a complex subcomponent of every internationalization ecosystem. Inflexible data management forces users to select which data and which locales are going to be available to users, which is a practice that goes against the idea of universal access to the system.
+[Data management](https://github.com/unicode-org/icu4x/blob/master/docs/data-pipeline.md) is a complex subcomponent of every internationalization ecosystem. Inflexible data management forces users to select which data and which locales are going to be available to users, which is a practice that goes against the idea of universal access to the system.
 
-What’s more, such architecture forces tradeoffs and compromises in which benefiting some users puts additional cost on other users, companies and degrades performance.
+What’s more, such architecture forces trade-offs and compromises in which benefiting some users puts additional cost on other users, companies and degrades performance.
 
 ICU4X aims to tackle these issues with a flexible data management system which will allow for architectures to be more adaptable as code and data can be adjusted to the needs of an ecosystem, loaded synchronously and asynchronously, and updated over time.
 
@@ -44,7 +44,7 @@ Rust is a modern, highly performant and safe programming language with a robust 
 
 ICU4X aims to leverage both and in result enable internationalization features to be available in highly constrained environments such where CPU, memory and power are critically important.
 
-With the early focus on benchmarking, we hope to achieve substantially lower memory and CPU overhead compared to current internationalization solutions without compromising feature completeness and global reach of the APIs.
+With the early focus on [benchmarking](https://github.com/unicode-org/icu4x/wiki/Benchmarking), we hope to achieve substantially lower memory and CPU overhead compared to current internationalization solutions without compromising feature completeness and global reach of the APIs. Initial results from our microbenchmarks and more quasi-real-life apps [looks very promising](https://github.com/zbraniecki/intl-measurements/).
 
 ### Universal Access (FFI)
 
@@ -52,7 +52,7 @@ With a breadth of programming languages and environments we see today, it is not
 
 ICU4X aims to bring a single canonical codebase, and well maintained data management to a wide range of programming languages.
 
-Rust provides strong bindings to `WebAssembly`, and we plan to expose ICU4X to JavaScript, Dart, C, and others.
+Rust provides strong bindings to [WebAssembly](https://webassembly.org/), and we plan to expose ICU4X to JavaScript, Dart, C, and others.
 
 ## Target
 
@@ -80,9 +80,9 @@ The exact scope may change, as the project matures and languages and ecosystems 
 
 ## Status
 
-ICU4X is on the verge of release of the first unstable version 0.1 of the project. This version will bring the first iteration of `Data Provider`, and a small selection of components in their early stages such as `Locale` and `Language Identifiers`, `Plural Rules`, `Unicode Set` and `Date & Time` formatting.
+ICU4X has just released its first unstable [version 0.1](https://github.com/unicode-org/icu4x/releases/tag/icu%400.1.0) of the project. This version brings the first iteration of [`Data Provider`](https://docs.rs/icu_provider/0.1.0/icu_provider/), and a small selection of components in their early stages such as [`Locale` and `Language Identifiers`](https://docs.rs/icu/0.1.0/icu/locid/index.html), [`Plural Rules`](https://docs.rs/icu/0.1.0/icu/plurals/index.html), [`Unicode Set`](https://docs.rs/icu/0.1.0/icu/uniset/index.html) and [`Date & Time`](https://docs.rs/icu/0.1.0/icu/datetime/index.html) formatting.
 
-The next release will focus on strengthening the performance, memory and size characteristics and providing access to the APIs from other ecosystems via FFI.
+The [next release](https://github.com/unicode-org/icu4x/issues/239) will focus on strengthening the performance, memory and size characteristics and providing access to the APIs from other ecosystems via FFI.
 
 ## Summary
 
