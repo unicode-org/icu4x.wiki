@@ -80,7 +80,9 @@ The exact scope may change, as the project matures and languages and ecosystems 
 
 ## Status
 
-ICU4X has just released its first unstable [version 0.1](https://github.com/unicode-org/icu4x/releases/tag/icu%400.1.0) of the project. This version brings the first iteration of [`Data Provider`](https://docs.rs/icu_provider/0.1.0/icu_provider/), and a small selection of components in their early stages such as [`Locale` and `Language Identifiers`](https://docs.rs/icu/0.1.0/icu/locid/index.html), [`Plural Rules`](https://docs.rs/icu/0.1.0/icu/plurals/index.html), [`Unicode Set`](https://docs.rs/icu/0.1.0/icu/uniset/index.html) and [`Date & Time`](https://docs.rs/icu/0.1.0/icu/datetime/index.html) formatting.
+ICU4X has just released its first unstable [version 0.1](https://github.com/unicode-org/icu4x/releases/tag/icu%400.1.0). This version brings the first iteration of [`Data Provider`](https://docs.rs/icu_provider/0.1.0/icu_provider/), and a small selection of components in their early stages such as [`Locale` and `Language Identifiers`](https://docs.rs/icu/0.1.0/icu/locid/index.html), [`Plural Rules`](https://docs.rs/icu/0.1.0/icu/plurals/index.html), [`Unicode Set`](https://docs.rs/icu/0.1.0/icu/uniset/index.html) and [`Date & Time`](https://docs.rs/icu/0.1.0/icu/datetime/index.html) formatting.
+
+You can learn how to use the project in the [Introduction Tutorial](https://github.com/unicode-org/icu4x/wiki/Introduction-to-ICU4X-for-Rust).
 
 The [next release](https://github.com/unicode-org/icu4x/issues/239) will focus on strengthening the performance, memory and size characteristics and providing access to the APIs from other ecosystems via FFI.
 
